@@ -42,39 +42,47 @@ fun GeneratedRecipe(recipe: RecipeDTO?, onSave: () -> Unit){
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(20.dp)       // más margen general
+            .padding(bottom = 32.dp)
     ) {
         AsyncImage(
             model = recipe?.imageUrl,
             contentDescription = recipe?.title,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp)
-                .clip(RoundedCornerShape(24.dp))
+                .height(240.dp)   // un poco más grande
+                .clip(RoundedCornerShape(26.dp))
                 .background(colors.primary.copy(0.1f)),
             contentScale = ContentScale.Crop
         )
+
+        Spacer(Modifier.height(20.dp))
+
         Text(
-            text = recipe?.title ?: ""
+            text = recipe?.title ?: "",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 12.dp)
         )
+
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(50))
                 .background(colors.primary.copy(alpha = 0.15f))
-                .padding(horizontal = 14.dp, vertical = 8.dp),
+                .padding(horizontal = 18.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Default.Star, contentDescription = null, tint = colors.primary)
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(6.dp))
             Text("${recipe?.stars}", color = colors.primary, fontWeight = FontWeight.Bold)
 
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(16.dp))
 
             Icon(Icons.Default.Schedule, contentDescription = null, tint = colors.primary)
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(6.dp))
             Text("${recipe?.minutes} min", color = colors.primary)
 
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(16.dp))
 
             Text(
                 recipe?.category ?: "",
@@ -82,32 +90,44 @@ fun GeneratedRecipe(recipe: RecipeDTO?, onSave: () -> Unit){
                 fontWeight = FontWeight.SemiBold
             )
         }
+
+        Spacer(Modifier.height(24.dp))
+
         Text(
-            text = "Ingredientes"
+            text = "Ingredientes",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(bottom = 10.dp)
         )
+
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ){
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             recipe?.ingredients?.forEach { ingredient ->
-                Tag(
-                    text = ingredient
-                )
+                Tag(text = ingredient)
             }
         }
+
+        Spacer(Modifier.height(26.dp))
+
         Text(
-            text = "Preparacion"
+            text = "Preparación",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(bottom = 14.dp)
         )
+
         recipe?.instructions?.forEachIndexed { index, instruction ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 3.dp),
+                    .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.Top
             ) {
                 Text(
-                    text = "${ index + 1 }. ",
+                    text = "${index + 1}. ",
                     color = colors.primary,
                     fontWeight = FontWeight.Bold
                 )
@@ -117,12 +137,20 @@ fun GeneratedRecipe(recipe: RecipeDTO?, onSave: () -> Unit){
                 )
             }
         }
+
+        Spacer(Modifier.height(32.dp))
+
         Button(
-            onClick = onSave
-        ){
-            Text("Guardar")
+            onClick = onSave,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .height(52.dp)
+        ) {
+            Text("Guardar", fontSize = 18.sp)
         }
     }
+
 }
 @Preview
 @Composable

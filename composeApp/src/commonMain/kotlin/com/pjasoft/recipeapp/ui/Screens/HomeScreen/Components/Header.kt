@@ -35,14 +35,14 @@ fun Header(onLoguot: () -> Unit){
                 .weight(1f)
         ) {
             Text(
-                text = "Hola",
+                text = "Bienvenido",
                 fontWeight = FontWeight.Light
             )
             Text(
-                text = "Diego",
+                text = "Juan Pablo",
                 fontWeight = FontWeight.Bold
             )
-        }// fin del column
+        }
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -53,7 +53,7 @@ fun Header(onLoguot: () -> Unit){
             Text(
                 text = "D"
             )
-        }//fin del box
+        }
         Spacer(
             modifier = Modifier.width(10.dp)
         )

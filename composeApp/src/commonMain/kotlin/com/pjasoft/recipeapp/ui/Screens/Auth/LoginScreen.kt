@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -65,6 +67,10 @@ fun LoginScreen(
     }
     var password by remember {
         mutableStateOf("")
+    }
+
+    var isLoading by remember{
+        mutableStateOf(false)
     }
 
     isLogged = Preferences.getIsLogged()
@@ -147,19 +153,37 @@ fun LoginScreen(
             )
             Button(
                 onClick = {
+                    if (email.isBlank() || password.isBlank()) return@Button
+
+                    isLoading = true
+
                     viewModel.login(
                         email = email,
                         password = password
-                    ){ result, message ->
-                        if (result) isLogged = true
+                    ) { result, message ->
+                        isLoading = false
+
+                        if (result) {
+                            Preferences.saveIsLogged(true)
+                            isLogged = true
+                        } else {
+                            println(message)
+                        }
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
-            ){
-                Text(
-                    text = "Iniciar Sesion"
-                )
+            ) {
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        color = colors.onPrimary,
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Text("Iniciar sesión")
+                }
             }
+
             Text(
                 text = "¿No tienes una cuenta? Crea una",
                 color = colors.primary,

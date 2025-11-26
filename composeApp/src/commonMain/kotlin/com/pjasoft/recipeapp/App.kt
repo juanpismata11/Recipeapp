@@ -1,5 +1,6 @@
 package com.pjasoft.recipeapp
 
+import HomeScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,7 +21,6 @@ import androidx.navigation.compose.rememberNavController
 import com.pjasoft.recipeapp.ui.RecipeTheme
 import com.pjasoft.recipeapp.ui.Screens.Auth.LoginScreen
 import com.pjasoft.recipeapp.ui.Screens.Auth.RegisterScreen
-import com.pjasoft.recipeapp.ui.Screens.HomeScreen.HomeScreen
 import com.pjasoft.recipeapp.ui.Screens.HomeScreenRoute
 import com.pjasoft.recipeapp.ui.Screens.LoginScreenRoute
 import com.pjasoft.recipeapp.ui.Screens.MainScreenGraph
